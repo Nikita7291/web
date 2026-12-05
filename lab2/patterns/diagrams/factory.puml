@@ -18,11 +18,12 @@ class User {
 }
 
 class Collection {
-  + items: array<Router>
+  + collection: array<Router>
   + render(): string
 }
 
 class Users {
+  + users: array<User>
   + __construct()
 }
 
