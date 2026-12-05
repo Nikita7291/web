@@ -1,0 +1,18 @@
+{
+  "name": "nikita7291/web-lab2",
+  "description": "Лабораторная работа № 2: шаблоны проектирования на PHP",
+  "type": "project",
+  "require": {
+    "php": ">=8.2"
+  },
+  "require-dev": {
+    "smeghead/php-class-diagram": "^1.6"
+  },
+  "autoload": {
+    "psr-4": {
+      "Singleton\\": "patterns/singleton/",
+      "Factory\\": "patterns/factory/",
+      "MVC\\": "patterns/mvc/"
+    }
+  }
+}
