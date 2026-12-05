@@ -1,0 +1,34 @@
+@startuml factory
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam roundcorner 12
+
+title Factory Method — создание коллекции пользователей
+
+abstract class Router {
+  + {static} parse(resource: string): Router
+  {abstract} + render(): string
+}
+
+class User {
+  + name: string
+  + email: string
+  + role: string
+  + render(): string
+}
+
+class Collection {
+  + items: array<Router>
+  + render(): string
+}
+
+class Users {
+  + __construct()
+}
+
+Router <|-- User
+Router <|-- Collection
+Collection <|-- Users
+Router ..> Users : создаёт по имени ресурса
+Users o-- "5" User : содержит
+@enduml
