@@ -19,13 +19,13 @@ jobs:
       - name: Deploy main index.html
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
-          server: \${{ secrets.FTP_SERVER }}
-          username: \${{ secrets.FTP_USERNAME }}
-          password: \${{ secrets.FTP_PASSWORD }}
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           port: 21
           local-dir: ./
-          server-dir: \${{ secrets.FTP_SERVER_DIR }}/
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}/
           exclude: |
             **/.git*
             **/.git*/**
@@ -37,13 +37,13 @@ jobs:
       - name: Deploy lab1
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
-          server: \${{ secrets.FTP_SERVER }}
-          username: \${{ secrets.FTP_USERNAME }}
-          password: \${{ secrets.FTP_PASSWORD }}
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           port: 21
           local-dir: ./lab1/
-          server-dir: \${{ secrets.FTP_SERVER_DIR }}/
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}/
           exclude: |
             **/.git*
             **/.git*/**
@@ -52,13 +52,13 @@ jobs:
       - name: Deploy lab2
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
-          server: \${{ secrets.FTP_SERVER }}
-          username: \${{ secrets.FTP_USERNAME }}
-          password: \${{ secrets.FTP_PASSWORD }}
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           port: 21
           local-dir: ./lab2/
-          server-dir: \${{ secrets.FTP_SERVER_DIR }}/lab2/
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}/lab2/
           exclude: |
             **/.git*
             **/.git*/**
