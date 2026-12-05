@@ -43,7 +43,7 @@ jobs:
           protocol: ftps
           port: 21
           local-dir: ./lab1/
-          server-dir: ${{ secrets.FTP_SERVER_DIR }}/
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}/lab1/
           exclude: |
             **/.git*
             **/.git*/**
@@ -62,7 +62,6 @@ jobs:
           exclude: |
             **/.git*
             **/.git*/**
-            **/README*
             **/composer.json
             **/composer.lock
             **/vendor/**
