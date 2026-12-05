@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="508pt" height="610pt" viewBox="0.00 0.00 507.90 610.40" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(25.2 585.2)">
+<title>UML</title>
+<polygon fill="#f4f6fb" stroke="transparent" points="-25.2,25.2 -25.2,-585.2 482.7,-585.2 482.7,25.2 -25.2,25.2"/>
+<g id="node1" class="node">
+<title>AbstractUser</title>
+<polygon fill="#ffffff" stroke="transparent" points="68,-489 68,-560 211,-560 211,-489 68,-489"/>
+<polygon fill="#e8edff" stroke="transparent" points="68.5,-517.5 68.5,-559.5 211.5,-559.5 211.5,-517.5 68.5,-517.5"/>
+<text text-anchor="start" x="87" y="-542.3" font-family="DejaVu Sans" font-style="italic" font-size="14.00" fill="#4458a8">&lt;&lt;abstract&gt;&gt;</text>
+<text text-anchor="start" x="88.5" y="-528.3" font-family="DejaVu Sans" font-weight="bold" font-size="14.00" fill="#4458a8">AbstractUser</text>
+<text text-anchor="start" x="75.5" y="-499.3" font-family="DejaVu Sans" font-size="14.00">+ showInfo(): void</text>
+</g>
+<g id="node2" class="node">
+<title>User</title>
+<polygon fill="#ffffff" stroke="transparent" points="0,-222 0,-416 279,-416 279,-222 0,-222"/>
+<polygon fill="#e8edff" stroke="transparent" points="0.5,-387 0.5,-416 279.5,-416 279.5,-387 0.5,-387"/>
+<text text-anchor="start" x="121.5" y="-398.8" font-family="DejaVu Sans" font-weight="bold" font-size="14.00" fill="#23365f">User</text>
+<text text-anchor="start" x="7.5" y="-368.8" font-family="DejaVu Sans" font-size="14.00">{static} count: int</text>
+<text text-anchor="start" x="7.5" y="-353.8" font-family="DejaVu Sans" font-size="14.00">+ name: string</text>
+<text text-anchor="start" x="7.5" y="-338.8" font-family="DejaVu Sans" font-size="14.00">+ login: string</text>
+<text text-anchor="start" x="8" y="-323.8" font-family="DejaVu Sans" font-size="14.00">&#45; password: string</text>
+<polyline fill="none" stroke="black" points="279.5,-313 0.5,-313 "/>
+<text text-anchor="start" x="8.5" y="-293.8" font-family="DejaVu Sans" font-size="14.00">+ __construct(name, login, password)</text>
+<text text-anchor="start" x="8.5" y="-278.8" font-family="DejaVu Sans" font-size="14.00">+ showInfo(): void</text>
+<text text-anchor="start" x="8.5" y="-263.8" font-family="DejaVu Sans" font-size="14.00"># getBaseInfo(): array</text>
+<text text-anchor="start" x="8.5" y="-248.8" font-family="DejaVu Sans" font-size="14.00">+ getCount(): int</text>
+<text text-anchor="start" x="71.5" y="-233.8" font-family="DejaVu Sans" font-size="14.00">+ __destruct(): void</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#52627f" stroke-width="1.5" d="M139.5,-416.03C139.5,-416.03 139.5,-478.77 139.5,-478.77"/>
+<polygon fill="none" stroke="#52627f" stroke-width="1.5" points="136,-478.77 139.5,-488.77 143,-478.77 136,-478.77"/>
+<text text-anchor="middle" x="177.5" y="-450" font-family="DejaVu Sans" font-size="10.00">наследование</text>
+</g>
+<g id="node3" class="node">
+<title>SuperUser</title>
+<polygon fill="#ffffff" stroke="transparent" points="99.5,0 99.5,-149 413.5,-149 413.5,0 99.5,0"/>
+<polygon fill="#e8edff" stroke="transparent" points="99.5,-119.5 99.5,-148.5 413.5,-148.5 413.5,-119.5 99.5,-119.5"/>
+<text text-anchor="start" x="215.5" y="-131.3" font-family="DejaVu Sans" font-weight="bold" font-size="14.00" fill="#23365f">SuperUser</text>
+<text text-anchor="start" x="106.5" y="-101.3" font-family="DejaVu Sans" font-size="14.00">{static} count: int</text>
+<text text-anchor="start" x="124" y="-86.3" font-family="DejaVu Sans" font-size="14.00">+ role: string</text>
+<polyline fill="none" stroke="black" points="413.5,-75.5 99.5,-75.5 "/>
+<text text-anchor="start" x="107.5" y="-56.3" font-family="DejaVu Sans" font-size="14.00">+ __construct(name, login, password, role)</text>
+<text text-anchor="start" x="107.5" y="-41.3" font-family="DejaVu Sans" font-size="14.00">+ showInfo(): void</text>
+<text text-anchor="start" x="107.5" y="-26.3" font-family="DejaVu Sans" font-size="14.00">+ getInfo(): array</text>
+<text text-anchor="start" x="197.5" y="-11.3" font-family="DejaVu Sans" font-size="14.00">+ getCount(): int</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#52627f" stroke-width="1.5" d="M189.25,-149.19C189.25,-149.19 189.25,-211.77 189.25,-211.77"/>
+<polygon fill="none" stroke="#52627f" stroke-width="1.5" points="185.75,-211.77 189.25,-221.77 192.75,-211.77 185.75,-211.77"/>
+<text text-anchor="middle" x="242.5" y="-183" font-family="DejaVu Sans" font-size="10.00">наследование</text>
+</g>
+<g id="node4" class="node">
+<title>SuperUserInterface</title>
+<polygon fill="#ffffff" stroke="transparent" points="289.5,-489 289.5,-560 457.5,-560 457.5,-489 289.5,-489"/>
+<polygon fill="#e8edff" stroke="transparent" points="289.5,-517.5 289.5,-559.5 457.5,-559.5 457.5,-517.5 289.5,-517.5"/>
+<text text-anchor="start" x="318.5" y="-542.3" font-family="DejaVu Sans" font-style="italic" font-size="14.00" fill="#4458a8">&lt;&lt;interface&gt;&gt;</text>
+<text text-anchor="start" x="296.5" y="-528.3" font-family="DejaVu Sans" font-weight="bold" font-size="14.00" fill="#4458a8">SuperUserInterface</text>
+<text text-anchor="start" x="296.5" y="-499.3" font-family="DejaVu Sans" font-size="14.00">+ getInfo(): array</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#52627f" stroke-width="1.5" stroke-dasharray="5,2" d="M351.5,-149.06C351.5,-149.06 351.5,-478.99 351.5,-478.99"/>
+<polygon fill="none" stroke="#52627f" stroke-width="1.5" points="348,-478.99 351.5,-488.99 355,-478.99 348,-478.99"/>
+<text text-anchor="middle" x="405" y="-316.5" font-family="DejaVu Sans" font-size="10.00">реализация</text>
+</g>
+</g>
+</svg>
