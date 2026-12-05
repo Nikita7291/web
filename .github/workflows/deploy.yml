@@ -1,4 +1,4 @@
-name: Deploy to Sprinthost
+name: Deploy to InfinityFree
 
 on:
   workflow_dispatch:
@@ -8,7 +8,7 @@ permissions:
 
 jobs:
   deploy:
-    name: Upload lab1 to Sprinthost
+    name: Upload lab1 to InfinityFree
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -22,7 +22,7 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftp
+          protocol: ftps
           port: 21
           local-dir: ./lab1/
           server-dir: ${{ secrets.FTP_SERVER_DIR }}
