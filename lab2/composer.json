@@ -9,10 +9,8 @@
     "smeghead/php-class-diagram": "^1.6"
   },
   "autoload": {
-    "psr-4": {
-      "Singleton\\": "patterns/singleton/",
-      "Factory\\": "patterns/factory/",
-      "MVC\\": "patterns/mvc/"
-    }
+    "classmap": [
+      "patterns/"
+    ]
   }
 }
