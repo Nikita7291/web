@@ -8,7 +8,7 @@ permissions:
 
 jobs:
   deploy:
-    name: Upload website via FTP
+    name: Upload lab1 to Sprinthost
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -24,12 +24,9 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftp
           port: 21
-          local-dir: ./
+          local-dir: ./lab1/
           server-dir: ${{ secrets.FTP_SERVER_DIR }}
           exclude: |
             **/.git*
             **/.git*/**
-            **/node_modules/**
-            **/.env
-            **/.env.*
             **/README*

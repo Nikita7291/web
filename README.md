@@ -4,15 +4,15 @@
 
 ## Содержимое
 
+- `lab1/index.php` — перенаправляет посетителя на демонстрацию `users.php`.
 - `lab1/users.php` — страница с демонстрацией работы классов и объектов.
 - `lab1/MyProject/Classes/AbstractUser.php` — абстрактный базовый класс.
 - `lab1/MyProject/Classes/User.php` — обычный пользователь, конструктор, деструктор и статический счётчик.
 - `lab1/MyProject/Classes/SuperUser.php` — наследник User с ролью и отдельным статическим счётчиком.
 - `lab1/MyProject/Classes/SuperUserInterface.php` — интерфейс с методом getInfo().
-- `lab1/uml.html` — веб-страница с UML-диаграммой классов.
-- `lab1/uml.svg` — векторная UML-диаграмма.
+- `lab1/uml.html` и `lab1/uml.svg` — страница и векторная UML-диаграмма.
 - `lab1/lab1.puml` — исходный файл PlantUML.
-- `.github/workflows/deploy.yml` — ручной запуск FTP-деплоя после настройки хостинга.
+- `.github/workflows/deploy.yml` — ручной FTP-деплой только содержимого папки `lab1/` в корень сайта.
 
 ## Локальный запуск
 
@@ -22,17 +22,16 @@
 php -S localhost:8000 -t lab1
 ```
 
-Откройте http://localhost:8000/users.php. UML-диаграмма открывается по адресу http://localhost:8000/uml.html.
+Откройте http://localhost:8000/ или http://localhost:8000/uml.html.
 
-## Деплой
+## Деплой на Sprinthost
 
 Workflow запускается вручную: вкладка Actions → Deploy to Sprinthost → Run workflow.
-Перед запуском добавьте в Settings → Secrets and variables → Actions четыре Repository secrets:
+Добавьте Repository secrets `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` и `FTP_SERVER_DIR` в Settings → Secrets and variables → Actions.
 
-- `FTP_SERVER` — адрес FTP-сервера из панели хостинга;
-- `FTP_USERNAME` — FTP-логин;
-- `FTP_PASSWORD` — FTP-пароль;
-- `FTP_SERVER_DIR` — полный путь к каталогу сайта на сервере.
+`FTP_SERVER` — IP аккаунта из раздела «Сайты» → «IP-адреса» (либо домен, если он делегирован на Sprinthost).
+`FTP_USERNAME` и `FTP_PASSWORD` — логин и пароль основного FTP-аккаунта либо отдельного FTP-пользователя.
+`FTP_SERVER_DIR` — абсолютный путь к каталогу сайта, например `/home/LOGIN/domains/DOMAIN/public_html/`.
 
 Не запускайте деплой, пока не проверите адрес FTP-сервера и путь назначения в панели хостинга.
 
