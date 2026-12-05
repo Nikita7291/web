@@ -26,7 +26,7 @@ $users = Router::parse('users');
     <ol>
         <?= $users->render() ?>
     </ol>
-    <p>Всего пользователей: <strong><?= count($users->items) ?></strong>.</p>
+    <p>Всего пользователей: <strong><?= count($users->users) ?></strong>.</p>
     <p><a href="../index.html">← Назад к лабораторной работе</a></p>
 </main>
 </body>
