@@ -10,7 +10,7 @@
 - `lab1/MyProject/Classes/SuperUser.php` — наследник User с ролью и отдельным статическим счётчиком.
 - `lab1/MyProject/Classes/SuperUserInterface.php` — интерфейс с методом getInfo().
 - `lab1/lab1.puml` — исходный файл UML-диаграммы PlantUML.
-- `.github/workflows/deploy.yml` — заготовка автоматического FTP-деплоя.
+- `.github/workflows/deploy.yml` — ручной запуск FTP-деплоя после настройки хостинга.
 
 ## Локальный запуск
 
@@ -24,6 +24,14 @@ php -S localhost:8000 -t lab1
 
 ## Деплой
 
-Workflow в `.github/workflows/deploy.yml` требует настройки FTP-параметров в Settings → Secrets and variables → Actions. Перед использованием проверьте FTP-хост и путь назначения в соответствии с данными вашего хостинга.
+Workflow пока запускается вручную: вкладка Actions → Deploy to Sprinthost → Run workflow.
+Перед запуском добавьте в Settings → Secrets and variables → Actions четыре Repository secrets:
+
+- `FTP_SERVER` — адрес FTP-сервера из панели хостинга;
+- `FTP_USERNAME` — FTP-логин;
+- `FTP_PASSWORD` — FTP-пароль;
+- `FTP_SERVER_DIR` — полный путь к каталогу сайта на сервере, например каталог `public_html` для вашего домена.
+
+Не запускайте деплой, пока не проверите адрес FTP-сервера и путь назначения в панели хостинга.
 
 Все учётные данные пользователей в примере демонстрационные. Не используйте реальные пароли.

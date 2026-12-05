@@ -1,23 +1,15 @@
 name: Deploy to Sprinthost
 
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
 
 permissions:
   contents: read
 
-concurrency:
-  group: deploy-sprinthost
-  cancel-in-progress: false
-
 jobs:
   deploy:
     name: Upload website via FTP
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
@@ -27,13 +19,13 @@ jobs:
       - name: Deploy website
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
-          server: ${{ secrets.FTP_USERNAME }}.xsph.ru
+          server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftp
           port: 21
           local-dir: ./
-          server-dir: ./domains/${{ secrets.FTP_USERNAME }}.xsph.rt/public_html/
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
           exclude: |
             **/.git*
             **/.git*/**
