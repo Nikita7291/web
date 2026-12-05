@@ -7,8 +7,8 @@ use Factory\Router;
 
 class Collection extends Router
 {
-    /** @param list<Router> $items */
-    public function __construct(public array $items = [])
+    /** @param list<Router> $collection */
+    public function __construct(public array $collection = [])
     {
     }
 
@@ -16,7 +16,7 @@ class Collection extends Router
     {
         $rows = array_map(
             static fn (Router $item): string => '<li>' . $item->render() . '</li>',
-            $this->items
+            $this->collection
         );
 
         return implode("\n", $rows);
