@@ -1,0 +1,19 @@
+@startuml singleton
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam roundcorner 12
+
+title Singleton — единственный экземпляр настроек
+
+class Settings <<Singleton>> {
+  - {static} instance: ?Settings
+  - items: array<string, mixed>
+  - __construct()
+  - __clone()
+  + {static} get(): Settings
+  + __get(key: string): mixed
+  + __set(key: string, value: mixed): void
+}
+
+Settings ..> Settings : возвращает один экземпляр
+@enduml
