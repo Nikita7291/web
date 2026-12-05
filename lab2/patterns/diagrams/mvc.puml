@@ -1,0 +1,53 @@
+@startuml mvc
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam roundcorner 12
+
+title MVC — вывод списка пользователей в Markdown
+
+class Router {
+  + {static} parse(path: string): Router
+  + model: string
+  + extension: string
+  + id: ?int
+}
+
+class Controller {
+  - route: Router
+  - model: object
+  + __construct(path: string)
+  + render(): string
+}
+
+class Users {
+  + collection: array<User>
+}
+
+class User {
+  + name: string
+  + email: string
+  + role: string
+}
+
+abstract class DecoratorFactory {
+  + {static} create(model: object): DecoratorFactory
+  {abstract} + title(): string
+  {abstract} + markdown(): string
+}
+
+class UserDecorator
+class UsersDecorator
+class MarkdownView {
+  - decorator: DecoratorFactory
+  + render(): string
+}
+
+Controller --> Router : разбирает маршрут
+Controller --> Users : получает модель
+Users o-- "5" User
+DecoratorFactory <|-- UserDecorator
+DecoratorFactory <|-- UsersDecorator
+Controller --> DecoratorFactory : выбирает
+Controller --> MarkdownView : передаёт декоратор
+MarkdownView --> DecoratorFactory : форматирует Markdown
+@enduml
