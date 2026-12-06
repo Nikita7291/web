@@ -1,3 +1,37 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Лабораторная работа № 5</title></head>
-<body><main><h1>Лабораторная работа № 5</h1><p>Генерация RSS 2.0 через DOMDocument.</p><p><a href="news/news.php">Открыть новостную ленту</a></p><p><a href="news/rss.xml">Открыть RSS-ленту</a></p><p><a href="../index.html">Все лабораторные работы</a></p></main></body></html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лабораторная работа № 5</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 38px 18px; background: #f3f5f9; color: #172033; font: 16px/1.6 Arial, sans-serif; }
+    main { width: min(900px, 100%); margin: auto; }
+    header, section { padding: 25px; margin-bottom: 18px; border: 1px solid #e3e8f0; border-radius: 15px; background: white; }
+    h1 { margin: 0 0 8px; }
+    p { color: #667085; }
+    a { color: #2457b2; font-weight: 600; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 18px; }
+    img { display: block; width: 100%; height: auto; border: 1px solid #e3e8f0; border-radius: 10px; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Лабораторная работа № 5</h1>
+    <p>Генерация RSS 2.0 с помощью DOMDocument. Можно добавить новость, открыть новостную ленту и проверить XML-канал.</p>
+    <nav class="links">
+      <a href="./news/news.php">Открыть новостную ленту</a>
+      <a href="./news/rss.php" target="_blank" rel="noopener">Открыть RSS-ленту</a>
+      <a href="../index.html">Все лабораторные работы</a>
+    </nav>
+  </header>
+  <section>
+    <h2>Диаграмма классов</h2>
+    <img src="./news/news.svg" alt="Диаграмма NewsDB с IteratorAggregate и генерацией RSS через DOMDocument">
+  </section>
+</main>
+</body>
+</html>
