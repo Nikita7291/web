@@ -1,28 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="820" height="360" viewBox="0 0 820 360" role="img" aria-labelledby="t d">
-<title id="t">Диаграмма классов NewsDB</title><desc id="d">SQLite3, IteratorAggregate and RSS via DOMDocument</desc>
-<rect width="820" height="360" rx="14" fill="#f7f8fb"/>
-<rect x="34" y="106" width="220" height="122" rx="8" fill="#fff" stroke="#6478b8" stroke-width="2"/>
-<text x="144" y="134" font-family="Arial" font-size="18" font-weight="bold" text-anchor="middle" fill="#293867">INewsDB</text>
-<line x1="34" y1="146" x2="254" y2="146" stroke="#6478b8"/>
-<text x="52" y="172" font-family="Arial" font-size="13" fill="#27324a">saveNews(...)</text>
-<text x="52" y="194" font-family="Arial" font-size="13" fill="#27324a">getNews()</text>
-<text x="52" y="216" font-family="Arial" font-size="13" fill="#27324a">deleteNews(id)</text>
-<rect x="300" y="62" width="280" height="238" rx="8" fill="#fff" stroke="#6478b8" stroke-width="2"/>
-<rect x="300" y="62" width="280" height="38" rx="8" fill="#e9edff"/>
-<text x="440" y="87" font-family="Arial" font-size="19" font-weight="bold" text-anchor="middle" fill="#293867">NewsDB</text>
-<line x1="300" y1="100" x2="580" y2="100" stroke="#6478b8"/>
-<text x="319" y="126" font-family="Arial" font-size="13" fill="#27324a">DB_NAME, _db, RSS_NAME, RSS_TITLE, RSS_LINK</text>
-<text x="319" y="151" font-family="Arial" font-size="13" fill="#27324a">getDb(), clearStr(), clearInt()</text>
-<text x="319" y="176" font-family="Arial" font-size="13" fill="#27324a">saveNews(), getNews()</text>
-<text x="319" y="201" font-family="Arial" font-size="13" fill="#27324a">deleteNews()</text>
-<text x="319" y="226" font-family="Arial" font-size="13" fill="#27324a">getCategories(), getIterator()</text>
-<text x="319" y="251" font-family="Arial" font-size="13" fill="#27324a">createRss(): void</text>
-<path d="M254 164 H300" fill="none" stroke="#27324a" stroke-width="2"/><path d="M284 156 L300 164 L284 172" fill="none" stroke="#27324a" stroke-width="2"/>
-<text x="277" y="151" text-anchor="middle" font-family="Arial" font-size="11" fill="#59647a">implements</text>
-<rect x="628" y="112" width="158" height="92" rx="8" fill="#fff" stroke="#8995aa" stroke-width="2"/>
-<text x="707" y="143" text-anchor="middle" font-family="Arial" font-size="17" font-weight="bold" fill="#27324a">SQLite3</text>
-<line x1="628" y1="154" x2="786" y2="154" stroke="#8995aa"/>
-<text x="645" y="180" font-family="Arial" font-size="12" fill="#27324a">Database connection</text>
-<path d="M580 164 H628" fill="none" stroke="#27324a" stroke-width="2"/>
-<text x="410" y="337" text-anchor="middle" font-family="Arial" font-size="14" fill="#647089">SQLite3, IteratorAggregate and RSS via DOMDocument</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="650" viewBox="0 0 1120 650" role="img" aria-labelledby="t d">
+<title id="t">Лабораторная работа 5 — RSS 2.0</title><desc id="d">UML диаграмма классов новостной ленты.</desc>
+<defs><marker id="open" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L8 5 L0 10" fill="none" stroke="#52627f" stroke-width="1.5"/></marker><marker id="solid" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L8 5 L0 10 Z" fill="#52627f"/></marker></defs>
+<style>
+.title{font: bold 18px Arial;fill:#263b73;text-anchor:middle}.line{font:14px Arial;fill:#243044}.sub{font:12px Arial;fill:#64748b}.box{fill:#fff;stroke:#64748b;stroke-width:1.6}.head{fill:#e8edff;stroke:#64748b;stroke-width:1.2}.edge{fill:none;stroke:#52627f;stroke-width:1.7}.dash{stroke-dasharray:7 5}.label{font:12px Arial;fill:#52627f}
+</style>
+<rect width="1120" height="650" fill="#fff"/><text x="560" y="34" class="title" style="font-size:23px">Лабораторная работа 5 — RSS 2.0</text><rect x="25" y="240" width="240" height="155" rx="7" class="box"/><rect x="25" y="240" width="240" height="43" rx="7" class="head"/><text x="145" y="269" class="title">INewsDB</text><text x="39" y="299" class="sub">«interface»</text><text x="39" y="305" class="line">+ saveNews(...): bool</text><text x="39" y="327" class="line">+ getNews(): array or false</text><text x="39" y="349" class="line">+ deleteNews(id): bool</text><rect x="25" y="65" width="240" height="110" rx="7" class="box"/><rect x="25" y="65" width="240" height="43" rx="7" class="head"/><text x="145" y="94" class="title">IteratorAggregate</text><text x="39" y="124" class="sub">«interface»</text><text x="39" y="130" class="line">+ getIterator(): Traversable</text><rect x="345" y="130" width="395" height="430" rx="7" class="box"/><rect x="345" y="130" width="395" height="43" rx="7" class="head"/><text x="542.5" y="159" class="title">NewsDB</text><text x="359" y="195" class="line">{static} DB_NAME: string</text><text x="359" y="217" class="line">{static} RSS_NAME: string</text><text x="359" y="239" class="line">{static} RSS_TITLE: string</text><text x="359" y="261" class="line">{static} RSS_LINK: string</text><text x="359" y="283" class="line">- _db: ?SQLite3</text><text x="359" y="305" class="line">- items: array</text><text x="359" y="327" class="line">- getCategories(): void</text><text x="359" y="349" class="line">+ getIterator(): ArrayIterator</text><text x="359" y="371" class="line">+ saveNews(), getNews(), deleteNews()</text><text x="359" y="393" class="line">+ createRss(): void</text><rect x="810" y="155" width="270" height="115" rx="7" class="box"/><rect x="810" y="155" width="270" height="43" rx="7" class="head"/><text x="945" y="184" class="title">SQLite3</text><text x="824" y="214" class="sub">PHP built-in</text><text x="824" y="220" class="line">+ query(sql)</text><text x="824" y="242" class="line">+ prepare(sql)</text><rect x="810" y="330" width="270" height="105" rx="7" class="box"/><rect x="810" y="330" width="270" height="43" rx="7" class="head"/><text x="945" y="359" class="title">ArrayIterator</text><text x="824" y="389" class="sub">SPL</text><text x="824" y="395" class="line">+ current()</text><text x="824" y="417" class="line">+ key(), next()</text><rect x="810" y="490" width="270" height="125" rx="7" class="box"/><rect x="810" y="490" width="270" height="43" rx="7" class="head"/><text x="945" y="519" class="title">DOMDocument</text><text x="824" y="549" class="sub">PHP built-in</text><text x="824" y="555" class="line">+ createElement()</text><text x="824" y="577" class="line">+ createCDATASection()</text><text x="824" y="599" class="line">+ saveXML()</text><path d="M345 300 H265" class="edge dash" marker-end="url(#open)"/><text x="270" y="285" class="label">implements</text><path d="M345 195 H295 V120 H265" class="edge dash" marker-end="url(#open)"/><text x="275" y="140" class="label">implements</text><path d="M740 225 H810" class="edge " marker-end="url(#solid)"/><text x="755" y="210" class="label">connection</text><path d="M740 390 H810" class="edge dash" marker-end="url(#solid)"/><text x="755" y="375" class="label">returns</text><path d="M740 505 H775 V550 H810" class="edge dash" marker-end="url(#solid)"/><text x="755" y="535" class="label">creates RSS</text></svg>
