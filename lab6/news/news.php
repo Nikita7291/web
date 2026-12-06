@@ -98,7 +98,7 @@ if (isset($_GET['del'])) {
         <section>
             <h2>Диаграмма классов</h2>
             <img class="diagram" src="news.svg" alt="Диаграмма классов приложения новостной ленты">
-            <p><a href="news.puml">Исходная диаграмма PlantUML</a></p>
+            
         </section>
     <?php endif; ?>
 </main>
