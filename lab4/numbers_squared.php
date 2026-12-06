@@ -83,7 +83,6 @@ foreach ($obj as $num => $square) {
 ?></pre>
     <h2>Диаграмма класса</h2>
     <img src="numbers_squared.svg" alt="Диаграмма класса NumbersSquared">
-    <p><a href="numbers_squared.puml">Исходная диаграмма PlantUML</a></p>
     <p><a href="news/news.php">Открыть новостную ленту из лабораторной № 4</a></p>
     <p><a href="../index.html">← Все лабораторные работы</a></p>
 </main>
