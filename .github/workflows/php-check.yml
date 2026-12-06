@@ -27,6 +27,17 @@ jobs:
         run: |
           find . -type f -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -n1 php -l
 
+      - name: Test classes and design patterns
+        run: |
+          php lab1/users.php > /tmp/lab1.html
+          grep -q "Всего обычных пользователей" /tmp/lab1.html
+          php lab2/patterns/settings_use.php > /dev/null
+          php lab2/patterns/factory_use.php > /tmp/factory.html
+          grep -q "Всего пользователей: <strong>5" /tmp/factory.html
+          php lab2/patterns/mvc_use.php > /tmp/users.md
+          grep -q "Иван Иванов" /tmp/users.md
+          test "$(grep -c ' — ' /tmp/users.md)" -eq 5
+
       - name: Test NumbersSquared
         run: |
           php -r '
