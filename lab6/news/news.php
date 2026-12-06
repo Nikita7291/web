@@ -52,7 +52,7 @@ if (isset($_GET['del'])) {
         <h1>Последние новости</h1>
         <p>Добавление, просмотр и удаление записей новостной ленты.</p>
         <?php if (method_exists($news, 'createRss')): ?>
-            <p><a href="rss.xml">Открыть RSS-ленту</a></p>
+            <p><a href="rss.php">Открыть RSS-ленту</a></p>
         <?php endif; ?>
     </header>
 
