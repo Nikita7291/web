@@ -23,6 +23,17 @@ jobs:
           extensions: sqlite3, pdo_sqlite, dom
           coverage: none
 
+      - name: Install Lab 2 diagram tool
+        run: |
+          composer install --working-dir=lab2 --no-interaction --prefer-dist
+          cd lab2
+          vendor/bin/php-class-diagram patterns/singleton > /tmp/singleton.puml
+          vendor/bin/php-class-diagram patterns/factory > /tmp/factory.puml
+          vendor/bin/php-class-diagram patterns/mvc > /tmp/mvc.puml
+          grep -q '@startuml' /tmp/singleton.puml
+          grep -q '@startuml' /tmp/factory.puml
+          grep -q '@startuml' /tmp/mvc.puml
+
       - name: Check PHP syntax
         run: |
           find . -type f -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -n1 php -l
@@ -61,3 +72,8 @@ jobs:
           php tests/news-smoke.php 4
           php tests/news-smoke.php 5
           php tests/news-smoke.php 6
+
+      - name: Test RSS HTTP endpoints
+        run: |
+          php -r '$_SERVER["HTTP_HOST"]="localhost"; $_SERVER["SCRIPT_NAME"]="/lab5/news/rss.php"; ob_start(); include "lab5/news/rss.php"; $xml=ob_get_clean(); if (strpos($xml, "<rss") === false || strpos($xml, "http://localhost/lab5/news/news.php") === false) { fwrite(STDERR, "Lab 5 RSS endpoint failed\\n"); exit(1); }'
+          php -r '$_SERVER["HTTP_HOST"]="localhost"; $_SERVER["SCRIPT_NAME"]="/lab6/news/rss.php"; ob_start(); include "lab6/news/rss.php"; $xml=ob_get_clean(); if (strpos($xml, "<rss") === false || strpos($xml, "http://localhost/lab6/news/news.php") === false) { fwrite(STDERR, "Lab 6 RSS endpoint failed\\n"); exit(1); }'
