@@ -6,46 +6,57 @@
   <title>Лабораторная работа № 2 — Шаблоны проектирования</title>
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; padding: 36px 18px; color: #172033; background: #f3f5f9; font-family: Arial, sans-serif; line-height: 1.6; }
+    body { margin: 0; padding: 36px 18px; color: #172033; background: #f3f5f9; font: 16px/1.6 Arial, sans-serif; }
     main { width: min(960px, 100%); margin: 0 auto; }
-    header, article { background: #fff; border: 1px solid #e3e8f0; border-radius: 16px; padding: 23px 26px; margin-bottom: 17px; }
-    .tag { color: #5267c8; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-    h1 { margin: 8px 0; font-size: clamp(26px, 5vw, 36px); }
+    header, article { background: #fff; border: 1px solid #e3e8f0; border-radius: 14px; padding: 22px 24px; margin-bottom: 17px; }
+    h1 { margin: 6px 0; font-size: clamp(26px, 5vw, 36px); }
     h2 { margin: 0 0 10px; font-size: 21px; }
     p { color: #667085; }
-    a { color: #2457b2; text-decoration: none; font-weight: 600; }
+    a { color: #2457b2; font-weight: 600; text-decoration: none; }
     a:hover { text-decoration: underline; }
-    ul { padding-left: 20px; }
-    li { margin: 7px 0; }
-    code { background: #f0f3f8; padding: 2px 6px; border-radius: 4px; }
+    .diagram { display: block; width: 100%; max-height: 480px; object-fit: contain; margin: 14px 0; border: 1px solid #e3e8f0; border-radius: 10px; background: white; }
+    .links { display: flex; flex-wrap: wrap; gap: 12px 22px; }
+    .tag { color: #5267c8; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
   </style>
 </head>
 <body>
 <main>
   <header>
-    <div class="tag">Веб-программирование · PHP 8</div>
+    <div class="tag">PHP 8 · ООП</div>
     <h1>Лабораторная работа № 2</h1>
-    <p>Реализация паттернов Singleton, Factory Method и Model–View–Controller.</p>
+    <p>Три шаблона проектирования: Singleton, Factory Method и MVC. Для каждого примера есть запуск и отдельная UML-диаграмма.</p>
   </header>
+
   <article>
-    <h2>1. Одиночка (Singleton)</h2>
-    <p>Класс <code>Settings</code> хранит числовое, строковое и логическое значения в единственном экземпляре.</p>
-    <ul><li><a href="patterns/settings_use.php">Запустить пример</a></li><li><a href="patterns/singleton/settings.php">Исходный код Settings</a></li><li><a href="patterns/diagrams/singleton.puml">Диаграмма PlantUML</a></li></ul>
+    <h2>1. Singleton — настройки</h2>
+    <p>Один экземпляр класса Settings хранит числовое, строковое и логическое значения.</p>
+    <img class="diagram" src="patterns/diagrams/singleton.svg" alt="UML диаграмма Singleton">
+    <div class="links">
+      <a href="patterns/settings_use.php">Запустить пример</a>
+      <a href="patterns/singleton/settings.php">Класс Settings</a>
+    </div>
   </article>
+
   <article>
-    <h2>2. Фабричный метод (Factory Method)</h2>
-    <p>Маршрутизатор создаёт коллекцию из пяти демонстрационных пользователей.</p>
-    <ul><li><a href="patterns/factory_use.php">Запустить пример</a></li><li><a href="patterns/factory/models/users.php">Исходный код коллекции</a></li><li><a href="patterns/diagrams/factory.puml">Диаграмма PlantUML</a></li></ul>
+    <h2>2. Factory Method — пять пользователей</h2>
+    <p>Метод parse() создаёт коллекцию с пятью объектами User.</p>
+    <img class="diagram" src="patterns/diagrams/factory.svg" alt="UML диаграмма Factory Method">
+    <div class="links">
+      <a href="patterns/factory_use.php">Запустить пример</a>
+      <a href="patterns/factory/router.php">Класс Router</a>
+    </div>
   </article>
+
   <article>
-    <h2>3. Модель–Представление–Контроллер (MVC)</h2>
-    <p>Контроллер получает модель, декоратор подготавливает данные, а <code>MarkdownView</code> формирует результат в Markdown.</p>
-    <ul><li><a href="patterns/mvc_use.php">Запустить пример</a></li><li><a href="patterns/mvc/views/markdownview.php">Исходный код MarkdownView</a></li><li><a href="patterns/diagrams/mvc.puml">Диаграмма PlantUML</a></li></ul>
+    <h2>3. MVC — MarkdownView</h2>
+    <p>Контроллер получает модель пользователей, выбирает декоратор и передаёт его в MarkdownView.</p>
+    <img class="diagram" src="patterns/diagrams/mvc.svg" alt="UML диаграмма MVC">
+    <div class="links">
+      <a href="patterns/mvc_use.php">Запустить пример</a>
+      <a href="patterns/mvc/views/markdownview.php">Класс MarkdownView</a>
+    </div>
   </article>
-  <article>
-    <h2>Диаграммы и инструменты</h2>
-    <ul><li><a href="patterns/diagrams/README.md">Диаграммы классов и пояснения</a></li><li><a href="README.md">Инструкция к лабораторной работе</a></li><li><a href="https://packagist.org/packages/smeghead/php-class-diagram">Пакет php-class-diagram</a></li></ul>
-  </article>
+
   <p><a href="../index.html">← Все лабораторные работы</a></p>
 </main>
 </body>
