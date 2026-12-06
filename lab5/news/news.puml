@@ -1,0 +1,34 @@
+@startuml
+title News application — SQLite3, SPL and RSS
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+
+interface INewsDB {
+  +saveNews(...): bool
+  +getNews(): array|false
+  +deleteNews(id): bool
+}
+interface IteratorAggregate {
+  +getIterator(): Traversable
+}
+class NewsDB {
+  {static} +DB_NAME: string
+  {static} +RSS_NAME: string
+  {static} +RSS_TITLE: string
+  {static} +RSS_LINK: string
+  -_db: SQLite3
+  -items: array
+  -getCategories(): void
+  +getIterator(): ArrayIterator
+  +saveNews(...): bool
+  +getNews(): array|false
+  +deleteNews(id): bool
+  +createRss(): void
+}
+class SQLite3
+class DOMDocument
+NewsDB ..|> INewsDB
+NewsDB ..|> IteratorAggregate
+NewsDB --> SQLite3
+NewsDB ..> DOMDocument : creates
+@enduml

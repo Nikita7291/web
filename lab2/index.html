@@ -25,33 +25,28 @@
   <header>
     <div class="tag">Веб-программирование · PHP 8</div>
     <h1>Лабораторная работа № 2</h1>
-    <p>Шаблоны проектирования: Singleton, Factory Method и Model–View–Controller.</p>
+    <p>Реализация паттернов Singleton, Factory Method и Model–View–Controller.</p>
   </header>
   <article>
     <h2>1. Одиночка (Singleton)</h2>
     <p>Класс <code>Settings</code> хранит числовое, строковое и логическое значения в единственном экземпляре.</p>
-    <ul><li><a href="patterns/settings_use.php">Запустить пример</a></li><li><a href="patterns/singleton/settings.php">Исходный код Settings</a></li><li><a href="patterns/diagrams/singleton.puml">Диаграмма Singleton (PlantUML)</a></li></ul>
+    <ul><li><a href="patterns/settings_use.php">Запустить пример</a></li><li><a href="patterns/singleton/settings.php">Исходный код Settings</a></li><li><a href="patterns/diagrams/singleton.puml">Диаграмма PlantUML</a></li></ul>
   </article>
   <article>
     <h2>2. Фабричный метод (Factory Method)</h2>
-    <p>Маршрутизатор создаёт коллекцию из пяти пользователей, а коллекция выводит данные каждого объекта.</p>
-    <ul><li><a href="patterns/factory_use.php">Запустить пример</a></li><li><a href="patterns/factory/models/users.php">Исходный код Users</a></li><li><a href="patterns/diagrams/factory.puml">Диаграмма Factory Method (PlantUML)</a></li></ul>
+    <p>Маршрутизатор создаёт коллекцию из пяти демонстрационных пользователей.</p>
+    <ul><li><a href="patterns/factory_use.php">Запустить пример</a></li><li><a href="patterns/factory/models/users.php">Исходный код коллекции</a></li><li><a href="patterns/diagrams/factory.puml">Диаграмма PlantUML</a></li></ul>
   </article>
   <article>
     <h2>3. Модель–Представление–Контроллер (MVC)</h2>
-    <p>Контроллер получает модель пользователей, декоратор готовит данные, а <code>MarkdownView</code> формирует список в Markdown.</p>
-    <ul><li><a href="patterns/mvc_use.php">Запустить пример</a></li><li><a href="patterns/mvc/views/markdownview.php">Исходный код MarkdownView</a></li><li><a href="patterns/diagrams/mvc.puml">Диаграмма MVC (PlantUML)</a></li></ul>
+    <p>Контроллер получает модель, декоратор подготавливает данные, а <code>MarkdownView</code> формирует результат в Markdown.</p>
+    <ul><li><a href="patterns/mvc_use.php">Запустить пример</a></li><li><a href="patterns/mvc/views/markdownview.php">Исходный код MarkdownView</a></li><li><a href="patterns/diagrams/mvc.puml">Диаграмма PlantUML</a></li></ul>
   </article>
   <article>
     <h2>Диаграммы и инструменты</h2>
-    <ul>
-      <li><a href="patterns/diagrams/README.md">Диаграммы классов и пояснения</a></li>
-      <li><a href="patterns/README.md">Инструкция по Composer и генерации PlantUML</a></li>
-      <li><a href="https://packagist.org/packages/smeghead/php-class-diagram">Пакет php-class-diagram</a></li>
-      <li><a href="https://marketplace.visualstudio.com/items?itemName=smeghead7.php-class-diagram">Расширение для Visual Studio Code</a></li>
-    </ul>
+    <ul><li><a href="patterns/diagrams/README.md">Диаграммы классов и пояснения</a></li><li><a href="README.md">Инструкция к лабораторной работе</a></li><li><a href="https://packagist.org/packages/smeghead/php-class-diagram">Пакет php-class-diagram</a></li></ul>
   </article>
-  <p><a href="../index.html">← На главную страницу лабораторных</a></p>
+  <p><a href="../index.html">← Все лабораторные работы</a></p>
 </main>
 </body>
 </html>

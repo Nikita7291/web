@@ -1,0 +1,31 @@
+@startuml
+title News application — SPL and IteratorAggregate
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+
+interface INewsDB {
+  +saveNews(...): bool
+  +getNews(): array|false
+  +deleteNews(id): bool
+}
+interface IteratorAggregate {
+  +getIterator(): Traversable
+}
+class NewsDB {
+  {static} +DB_NAME: string
+  -_db: SQLite3
+  -items: array
+  -_error: ?string
+  -getCategories(): void
+  +getIterator(): ArrayIterator
+  +saveNews(...): bool
+  +getNews(): array|false
+  +deleteNews(id): bool
+}
+class ArrayIterator
+class SQLite3
+NewsDB ..|> INewsDB
+NewsDB ..|> IteratorAggregate
+NewsDB --> SQLite3
+NewsDB ..> ArrayIterator : returns
+@enduml

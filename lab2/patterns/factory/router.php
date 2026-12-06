@@ -4,15 +4,23 @@ declare(strict_types=1);
 namespace Factory;
 
 /**
- * Базовый класс маршрутизатора и точка создания конкретных моделей.
+ * Общий тип объектов, создаваемых фабричным методом.
  */
 abstract class Router
 {
+    /**
+     * Создаёт модель по имени ресурса.
+     *
+     * @throws \InvalidArgumentException Если запрошенной модели нет.
+     */
     public static function parse(string $resource): self
     {
-        $resource = strtolower(trim($resource, " /\\t\\n\\r\\0\\x0B"));
-        $class = 'Factory\\Models\\' . ucfirst($resource);
+        $resource = strtolower(trim($resource));
+        if (!preg_match('/^[a-z][a-z0-9_]*$/', $resource)) {
+            throw new \InvalidArgumentException('Некорректное имя ресурса.');
+        }
 
+        $class = 'Factory\\Models\\' . ucfirst($resource);
         if (!class_exists($class)) {
             throw new \InvalidArgumentException('Неизвестный ресурс: ' . $resource);
         }
@@ -25,5 +33,8 @@ abstract class Router
         return $object;
     }
 
+    /**
+     * Возвращает представление объекта.
+     */
     abstract public function render(): string;
 }

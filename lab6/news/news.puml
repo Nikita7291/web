@@ -1,0 +1,42 @@
+@startuml
+title News application — PDO, transactions, SPL and RSS
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+
+interface INewsDB {
+  +saveNews(...): bool
+  +getNews(): array|false
+  +deleteNews(id): bool
+}
+interface IteratorAggregate {
+  +getIterator(): Traversable
+}
+class NewsDB {
+  {static} +DB_NAME: string
+  {static} +RSS_NAME: string
+  {static} +RSS_TITLE: string
+  {static} +RSS_LINK: string
+  -_db: PDO
+  -items: array
+  -_error: ?string
+  -createSchemaTransaction(): void
+  -getCategories(): void
+  -logPdoError(e): void
+  +getIterator(): ArrayIterator
+  +saveNews(...): bool
+  +getNews(): array|false
+  +deleteNews(id): bool
+  +createRss(): void
+  +__destruct()
+}
+class PDO
+class PDOException
+class DOMDocument
+class ArrayIterator
+NewsDB ..|> INewsDB
+NewsDB ..|> IteratorAggregate
+NewsDB --> PDO : connection
+NewsDB ..> PDOException : handles
+NewsDB ..> DOMDocument : creates
+NewsDB ..> ArrayIterator : returns
+@enduml

@@ -1,0 +1,30 @@
+@startuml
+title News application — SQLite3
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+
+interface INewsDB {
+  +saveNews(title, category, description, source): bool
+  +getNews(): array|false
+  +deleteNews(id): bool
+}
+
+class NewsDB {
+  {static} +DB_NAME: string
+  -_db: SQLite3
+  -_error: ?string
+  +__construct()
+  #getDb(): ?SQLite3
+  +getError(): ?string
+  +clearStr(data): string
+  +clearInt(data): int
+  +saveNews(...): bool
+  +getNews(): array|false
+  +deleteNews(id): bool
+  +__destruct()
+}
+
+class SQLite3
+NewsDB ..|> INewsDB
+NewsDB --> SQLite3 : connection
+@enduml

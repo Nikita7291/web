@@ -6,12 +6,17 @@ namespace MVC\Controllers;
 use MVC\Decorators\DecoratorFactory;
 use MVC\Views\MarkdownView;
 
-/** Контроллер связывает маршрутизатор, модель, декоратор и представление. */
+/**
+ * Контроллер выбирает модель, декоратор и представление.
+ */
 class Controller
 {
     private object $model;
     private Router $route;
 
+    /**
+     * Создаёт контроллер для маршрута наподобие users.md или users/2.md.
+     */
     public function __construct(string $path)
     {
         $this->route = Router::parse($path);
@@ -23,7 +28,7 @@ class Controller
 
         $model = new $class();
         if ($this->route->id !== null) {
-            if (!isset($model->collection[$this->route->id])) {
+            if (!property_exists($model, 'collection') || !isset($model->collection[$this->route->id])) {
                 throw new \OutOfBoundsException('Пользователь с таким номером не найден.');
             }
             $model = $model->collection[$this->route->id];
@@ -32,10 +37,13 @@ class Controller
         $this->model = $model;
     }
 
+    /**
+     * Формирует ответ в формате Markdown.
+     */
     public function render(): string
     {
         if ($this->route->extension !== 'md') {
-            throw new \InvalidArgumentException('Для этой лабораторной работы доступно представление .md.');
+            throw new \InvalidArgumentException('Доступно представление .md.');
         }
 
         $decorator = DecoratorFactory::create($this->model);

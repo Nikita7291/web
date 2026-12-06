@@ -3,15 +3,17 @@ declare(strict_types=1);
 
 namespace MyProject\Classes;
 
+require_once __DIR__ . '/AbstractUser.php';
+
 /**
  * Обычный пользователь системы.
  *
- * Хранит имя, логин и пароль, умеет выводить общую информацию
- * и считает количество созданных обычных пользователей.
+ * Содержит персональные данные пользователя и считает количество
+ * созданных объектов User отдельно от экземпляров SuperUser.
  */
 class User extends AbstractUser
 {
-    /** @var int Количество созданных экземпляров именно класса User. */
+    /** @var int Количество созданных объектов User. */
     public static int $count = 0;
 
     /** @var string Имя пользователя. */
@@ -24,7 +26,7 @@ class User extends AbstractUser
     private string $password;
 
     /**
-     * Создаёт пользователя и инициализирует его свойства.
+     * Создаёт пользователя и сохраняет переданные значения.
      */
     public function __construct(string $name, string $login, string $password)
     {
@@ -32,14 +34,14 @@ class User extends AbstractUser
         $this->login = $login;
         $this->password = $password;
 
-        // Экземпляр SuperUser не должен попадать в счётчик обычных User.
+        // Суперпользователи учитываются отдельным счётчиком.
         if (static::class === self::class) {
             self::$count++;
         }
     }
 
     /**
-     * Выводит информацию о пользователе без отображения пароля.
+     * Выводит основную информацию об объекте.
      */
     public function showInfo(): void
     {
@@ -48,14 +50,13 @@ class User extends AbstractUser
 
         echo '<article class="user-card">';
         echo '<h3>' . $name . '</h3>';
-        echo '<p><span>Логин:</span> ' . $login . '</p>';
-        echo '<p class="user-type">Обычный пользователь</p>';
+        echo '<p><strong>Логин:</strong> ' . $login . '</p>';
+        echo '<p class="user-kind">Обычный пользователь</p>';
         echo '</article>';
     }
 
     /**
-     * Возвращает данные базовых свойств для метода getInfo() наследника.
-     * Пароль включён в массив, поскольку это требуется заданием лабораторной работы.
+     * Возвращает базовые свойства для формирования информации о наследнике.
      *
      * @return array<string, string>
      */
@@ -69,7 +70,7 @@ class User extends AbstractUser
     }
 
     /**
-     * Возвращает количество созданных экземпляров класса User.
+     * Возвращает число созданных обычных пользователей.
      */
     public static function getCount(): int
     {
@@ -77,11 +78,11 @@ class User extends AbstractUser
     }
 
     /**
-     * Сообщает об удалении пользователя при уничтожении объекта.
+     * Сообщает об удалении объекта.
      */
     public function __destruct()
     {
         $login = htmlspecialchars($this->login, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-        echo '<p class="delete-message">Пользователь ' . $login . ' удален</p>';
+        echo '<p class="delete-message">Пользователь ' . $login . ' удален.</p>';
     }
 }

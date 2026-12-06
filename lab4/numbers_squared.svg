@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="330" viewBox="0 0 760 330" role="img" aria-labelledby="title desc">
+<title id="title">Диаграмма NumbersSquared</title><desc id="desc">Класс NumbersSquared реализует интерфейс Iterator.</desc>
+<rect width="760" height="330" rx="14" fill="#f7f8fb"/>
+<rect x="70" y="35" width="270" height="245" rx="10" fill="#fff" stroke="#5369b5" stroke-width="2"/>
+<rect x="70" y="35" width="270" height="42" rx="10" fill="#e9edff"/>
+<text x="205" y="62" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#25366f">NumbersSquared</text>
+<line x1="70" y1="77" x2="340" y2="77" stroke="#5369b5"/>
+<text x="88" y="104" font-family="Arial" font-size="15" fill="#26324a">- start: int</text>
+<text x="88" y="128" font-family="Arial" font-size="15" fill="#26324a">- end: int</text>
+<text x="88" y="152" font-family="Arial" font-size="15" fill="#26324a">- current: int</text>
+<line x1="70" y1="170" x2="340" y2="170" stroke="#5369b5"/>
+<text x="88" y="198" font-family="Arial" font-size="14" fill="#26324a">+ __construct(start, end)</text>
+<text x="88" y="222" font-family="Arial" font-size="14" fill="#26324a">+ current(): int</text>
+<text x="88" y="246" font-family="Arial" font-size="14" fill="#26324a">+ key(), next(), rewind()</text>
+<text x="88" y="268" font-family="Arial" font-size="14" fill="#26324a">+ valid(): bool</text>
+<rect x="485" y="95" width="205" height="115" rx="10" fill="#fff" stroke="#75829a" stroke-width="2"/>
+<text x="587" y="126" text-anchor="middle" font-family="Arial" font-size="18" font-weight="bold" fill="#26324a">Iterator</text>
+<line x1="485" y1="139" x2="690" y2="139" stroke="#75829a"/>
+<text x="503" y="164" font-family="Arial" font-size="14" fill="#26324a">current(), key()</text>
+<text x="503" y="187" font-family="Arial" font-size="14" fill="#26324a">next(), rewind(), valid()</text>
+<path d="M340 157 H485" stroke="#26324a" stroke-width="2" fill="none"/>
+<path d="M470 149 L485 157 L470 165" stroke="#26324a" stroke-width="2" fill="none"/>
+<text x="412" y="143" text-anchor="middle" font-family="Arial" font-size="12" fill="#536176">implements</text>
+</svg>

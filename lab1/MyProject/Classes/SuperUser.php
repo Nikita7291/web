@@ -3,22 +3,24 @@ declare(strict_types=1);
 
 namespace MyProject\Classes;
 
+require_once __DIR__ . '/User.php';
+require_once __DIR__ . '/SuperUserInterface.php';
+
 /**
- * Суперпользователь системы с дополнительной ролью.
+ * Пользователь с расширенными правами доступа.
  *
- * Наследует базовые свойства и поведение класса User и реализует
- * интерфейс получения информации в виде ассоциативного массива.
+ * Наследует обычные свойства User и добавляет поле role.
  */
 class SuperUser extends User implements SuperUserInterface
 {
-    /** @var int Количество созданных экземпляров именно класса SuperUser. */
+    /** @var int Количество созданных объектов SuperUser. */
     public static int $count = 0;
 
     /** @var string Роль суперпользователя. */
     public string $role;
 
     /**
-     * Создаёт суперпользователя, передавая базовые параметры родителю.
+     * Создаёт суперпользователя.
      */
     public function __construct(string $name, string $login, string $password, string $role)
     {
@@ -28,17 +30,17 @@ class SuperUser extends User implements SuperUserInterface
     }
 
     /**
-     * Выводит сведения о суперпользователе, включая его роль.
+     * Выводит сведения о суперпользователе и его роль.
      */
     public function showInfo(): void
     {
         parent::showInfo();
         $role = htmlspecialchars($this->role, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-        echo '<p class="role-line"><span>Роль:</span> ' . $role . '</p>';
+        echo '<p class="role-line"><strong>Роль:</strong> ' . $role . '</p>';
     }
 
     /**
-     * Возвращает значения свойств объекта в виде ассоциативного массива.
+     * Возвращает все свойства объекта в виде ассоциативного массива.
      *
      * @return array<string, string>
      */
@@ -48,7 +50,7 @@ class SuperUser extends User implements SuperUserInterface
     }
 
     /**
-     * Возвращает количество созданных экземпляров класса SuperUser.
+     * Возвращает число созданных суперпользователей.
      */
     public static function getCount(): int
     {

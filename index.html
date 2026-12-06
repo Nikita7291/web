@@ -7,10 +7,10 @@
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; padding: 42px 18px; background: #f3f5f9; color: #172033; font-family: Arial, sans-serif; line-height: 1.6; }
-    main { width: min(900px, 100%); margin: 0 auto; }
+    main { width: min(940px, 100%); margin: 0 auto; }
     header, article { background: #fff; border: 1px solid #e3e8f0; border-radius: 16px; padding: 25px; margin-bottom: 18px; }
     h1 { margin: 0 0 8px; font-size: clamp(26px, 5vw, 36px); }
-    h2 { margin: 0 0 10px; font-size: 21px; }
+    h2 { margin: 0 0 8px; font-size: 21px; }
     p { color: #667085; }
     a { color: #2457b2; text-decoration: none; font-weight: 600; }
     a:hover { text-decoration: underline; }
@@ -23,23 +23,43 @@
   <header>
     <div class="tag">Веб-программирование · PHP</div>
     <h1>Лабораторные работы</h1>
-    <p>Практические задания по языку PHP и объектно-ориентированному программированию.</p>
+    <p>Практические задания по объектно-ориентированному программированию, SPL, XML и базам данных.</p>
   </header>
+
   <article>
-    <h2>Лабораторная работа № 1</h2>
-    <p>Классы, наследование, интерфейсы и пространства имён.</p>
-    <ul class="links"><li><a href="lab1/users.php">Открыть работу № 1</a></li><li><a href="lab1/uml.html">Диаграмма классов</a></li></ul>
+    <h2>Лабораторная работа № 1 — Классы и интерфейсы</h2>
+    <p>Наследование, абстрактный класс, интерфейс, пространства имён и автозагрузка.</p>
+    <ul class="links"><li><a href="lab1/users.php">Открыть работу № 1</a></li><li><a href="lab1/lab1.puml">Диаграмма PlantUML</a></li></ul>
   </article>
+
   <article>
     <h2>Лабораторная работа № 2 — Шаблоны проектирования</h2>
     <p>Singleton, Factory Method и Model–View–Controller.</p>
-    <ul class="links">
-      <li><a href="lab2/index.html">Открыть работу № 2</a></li>
-      <li><a href="lab2/patterns/settings_use.php">Singleton</a></li>
-      <li><a href="lab2/patterns/factory_use.php">Factory Method</a></li>
-      <li><a href="lab2/patterns/mvc_use.php">MVC / MarkdownView</a></li>
-      <li><a href="lab2/patterns/diagrams/README.md">Диаграммы классов</a></li>
-    </ul>
+    <ul class="links"><li><a href="lab2/index.html">Открыть работу № 2</a></li><li><a href="lab2/patterns/settings_use.php">Singleton</a></li><li><a href="lab2/patterns/factory_use.php">Factory Method</a></li><li><a href="lab2/patterns/mvc_use.php">MVC / MarkdownView</a></li></ul>
+  </article>
+
+  <article>
+    <h2>Лабораторная работа № 3 — SQLite и ООП</h2>
+    <p>Создание базы данных, добавление, выборка и удаление новостей.</p>
+    <ul class="links"><li><a href="lab3/index.html">Открыть работу № 3</a></li><li><a href="lab3/news/news.php">Новостная лента</a></li></ul>
+  </article>
+
+  <article>
+    <h2>Лабораторная работа № 4 — Standard PHP Library</h2>
+    <p>Собственный Iterator и ArrayIterator через IteratorAggregate.</p>
+    <ul class="links"><li><a href="lab4/index.html">Открыть работу № 4</a></li><li><a href="lab4/numbers_squared.php">NumbersSquared</a></li><li><a href="lab4/news/news.php">Новостная лента с категориями-итератором</a></li></ul>
+  </article>
+
+  <article>
+    <h2>Лабораторная работа № 5 — Обработка XML</h2>
+    <p>Создание RSS 2.0 с помощью DOMDocument.</p>
+    <ul class="links"><li><a href="lab5/index.html">Открыть работу № 5</a></li><li><a href="lab5/news/news.php">Новостная лента</a></li><li><a href="lab5/news/rss.xml">RSS</a></li></ul>
+  </article>
+
+  <article>
+    <h2>Лабораторная работа № 6 — PDO</h2>
+    <p>PDO, обработка PDOException и транзакционная инициализация SQLite.</p>
+    <ul class="links"><li><a href="lab6/index.html">Открыть работу № 6</a></li><li><a href="lab6/news/news.php">Новостная лента</a></li><li><a href="lab6/news/rss.xml">RSS</a></li></ul>
   </article>
 </main>
 </body>
