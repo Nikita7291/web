@@ -160,7 +160,7 @@ $admin = new SuperUser(
         <h2>Удаление объектов</h2>
         <p class="muted">При удалении объектов вызывается деструктор класса User.</p>
         <?php
-        unset($users, $admin);
+        unset($users, $admin, $user);
         ?>
     </section>
 
