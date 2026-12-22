@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа № 7 — GD</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; padding: 40px 16px; background: #f3f5f9; color: #172033; font-family: Arial, sans-serif; line-height: 1.6; }
+        main { width: min(760px, 100%); margin: 0 auto; padding: 30px; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; }
+        h1 { margin-top: 0; }
+        p, li { color: #667085; }
+        a { color: #2457b2; font-weight: 700; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .action { display: inline-block; margin: 10px 0 18px; padding: 12px 18px; color: #fff; background: #285dbb; border-radius: 9px; }
+        code { padding: 2px 5px; background: #f1f4f8; border-radius: 4px; }
+    </style>
+</head>
+<body>
+<main>
+    <h1>Лабораторная работа № 7 — Работа с библиотекой GD</h1>
+    <p>
+        Демонстрация генерации CAPTCHA-изображения, хранения случайной строки
+        в PHP-сессии и проверки введённых пользователем символов.
+    </p>
+
+    <a class="action" href="registration.php">Открыть форму проверки</a>
+
+    <h2>Что реализовано</h2>
+    <ul>
+        <li>Случайная строка из шести букв и цифр.</li>
+        <li>Создание JPEG-изображения с помощью библиотеки GD.</li>
+        <li>Случайные размер и угол наклона каждого символа при использовании TTF-шрифтов.</li>
+        <li>Сохранение проверочного кода в сессии PHP.</li>
+        <li>Сравнение введённой строки с кодом из сессии.</li>
+        <li>Сообщения об успешной и неуспешной проверке.</li>
+    </ul>
+
+    <h2>Запуск</h2>
+    <ol>
+        <li>Поместите проект в папку веб-сервера, например <code>htdocs/web</code>.</li>
+        <li>Убедитесь, что в PHP включено расширение <code>gd</code>, затем перезапустите Apache.</li>
+        <li>Откройте <code>http://localhost/web/lab7/registration.php</code>.</li>
+    </ol>
+
+    <p>
+        При первом открытии <code>noise-picture.php</code> автоматически создаётся
+        фоновый файл <code>noise.jpg</code>. Его можно заменить исходным изображением
+        из материалов задания. Дополнительные TTF/OTF-шрифты можно поместить
+        непосредственно в папку <code>fonts</code>.
+    </p>
+
+    <p><a href="../index.html">← Ко всем лабораторным работам</a></p>
+</main>
+</body>
+</html>
