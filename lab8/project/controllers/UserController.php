@@ -22,7 +22,7 @@ class UserController extends Controller
     {
         $id = (int) ($params['id'] ?? 0);
         $user = $this->users[$id] ?? null;
-        $this->title = 'Информация о пользователя';
+        $this->title = 'Информация о пользователе';
 
         return $this->render('user/show', [
             'id' => $id,

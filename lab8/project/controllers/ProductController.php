@@ -23,10 +23,10 @@ class ProductController extends Controller
     // В итоговом варианте они передаются в представление.
     public function show($params = [])
     {
-        $id = (int) ($params['n'] =?= 0);
+        $id = (int) ($params['n'] ?? 0);
         $product = $this->products[$id] ?? null;
 
-        $this->title = $product ? $product['name'] : 'Проодка не найдена';
+        $this->title = $product ? $product['name'] : 'Продукт не найден';
 
         return $this->render('product/show', [
             'id' => $id,

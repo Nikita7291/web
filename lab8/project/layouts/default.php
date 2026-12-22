@@ -9,7 +9,7 @@
 <body>
     <header class="site-header">
         <img src="/lab8/project/webroot/mvc.svg" alt="MVC" class="site-logo">
-        <div>хедер сайӂа</div>
+        <div>хедер сайта</div>
     </header>
 
     <div class="container">
@@ -32,7 +32,7 @@
         <aside class="sidebar right">
             правый сайдбар
             <p>Лабораторная работа № 8</p>
-            <img src="/lab8/project/webroot/mvc.svg" alt="Ссема MVC" class="side-image">
+            <img src="/lab8/project/webroot/mvc.svg" alt="Схема MVC" class="side-image">
         </aside>
     </div>
 
