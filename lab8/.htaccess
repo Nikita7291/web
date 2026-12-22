@@ -1,5 +1,4 @@
 RewriteEngine On
-RewriteBase /lab8/
 
 # Существующие CSS, изображения и другие файлы отдаём напрямую.
 RewriteCond %{REQUEST_FILENAME} !-f

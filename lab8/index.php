@@ -4,7 +4,14 @@ namespace Core;
 error_reporting(E_ALL);
 ini_set('display_errors', 'on');
 
-define('BASE_PATH', '/lab8');
+// Определяем путь к папке фреймворка автоматически.
+// Так работают оба варианта: /lab8/hello/ и /hello/, если lab8 назначена корнем сайта.
+$scriptName = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '/lab8/index.php');
+$basePath = rtrim(dirname($scriptName), '/');
+if ($basePath === '/' || $basePath === '.') {
+    $basePath = '';
+}
+define('BASE_PATH', $basePath);
 
 require_once __DIR__ . '/project/config/connection.php';
 
@@ -31,7 +38,9 @@ spl_autoload_register(function ($class) {
 $routes = require __DIR__ . '/project/config/routes.php';
 
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-$uri = str_replace(BASE_PATH, '', $uri);
+if (BASE_PATH !== '' && strpos($uri, BASE_PATH) === 0) {
+    $uri = substr($uri, strlen(BASE_PATH));
+}
 $uri = str_replace('/index.php', '', $uri);
 
 if (empty($uri)) {
