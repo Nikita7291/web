@@ -1,48 +1,39 @@
 <?php
-declare(strict_types=1);
-
 session_start();
 
 $message = '';
 $messageClass = '';
 
-// Обрабатываем отправку формы.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $imageLoaded = ($_POST['image_loaded'] ?? '0') === '1';
     $answer = strtoupper(trim((string) ($_POST['answer'] ?? '')));
 
     if (!$imageLoaded) {
-        $message = 'Изображение с кодом не загрузилось. Проверьте, включён ли показ изображений в браузере, и попробуйте ещё раз.';
+        $message = 'Изображение не загрузилось. Проверьте, включён ли показ картинок в браузере.';
         $messageClass = 'error';
         unset($_SESSION['captcha_code']);
     } elseif (!isset($_SESSION['captcha_code'])) {
-        $message = 'Код подтверждения устарел или отсутствует. Обновите страницу и попробуйте ещё раз.';
+        $message = 'Код устарел. Обновите страницу и попробуйте ещё раз.';
         $messageClass = 'error';
     } elseif ($answer === '') {
-        $message = 'Введите символы, изображённые на картинке.';
+        $message = 'Введите символы с картинки.';
         $messageClass = 'error';
         unset($_SESSION['captcha_code']);
+    } elseif (hash_equals($_SESSION['captcha_code'], $answer)) {
+        $message = 'Проверка пройдена успешно! Строка введена правильно.';
+        $messageClass = 'success';
+        unset($_SESSION['captcha_code']);
     } else {
-        $expected = strtoupper((string) $_SESSION['captcha_code']);
-
-        if (hash_equals($expected, $answer)) {
-            $message = 'Проверка пройдена успешно! Вы ввели правильную строку.';
-            $messageClass = 'success';
-        } else {
-            $message = 'Проверка не пройдена. Введённая строка не совпадает с изображением.';
-            $messageClass = 'error';
-        }
-
-        // Код одноразовый: после проверки его нужно использовать только один раз.
+        $message = 'Ошибка! Введённая строка не совпадает с изображением.';
+        $messageClass = 'error';
         unset($_SESSION['captcha_code']);
     }
 }
 ?>
-<!DOCTYPE HTML>
+<!DOCTYPE html>
 <html lang="ru">
-
 <head>
-    <meta charset="utf-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Регистрация</title>
     <style>
@@ -66,16 +57,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             font-weight: bold;
         }
 
-        .success {
-            color: #167a32;
-        }
-
-        .error {
-            color: #b00020;
-        }
+        .success { color: #167a32; }
+        .error { color: #b00020; }
     </style>
 </head>
-
 <body>
     <h1>Регистрация</h1>
 
@@ -94,7 +79,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <div>
             <label for="answer">Введите строку</label>
-            <input type="text" id="answer" name="answer" size="6" maxlength="6" autocomplete="off">
+            <input type="text" id="answer" name="answer" size="5" maxlength="5" autocomplete="off">
         </div>
 
         <input type="submit" value="Подтвердить">
@@ -110,5 +95,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <p class="message error">Для проверки загрузки изображения необходимо включить JavaScript.</p>
     </noscript>
 </body>
-
 </html>
